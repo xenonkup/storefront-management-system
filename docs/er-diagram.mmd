@@ -1,0 +1,50 @@
+erDiagram
+  USER ||--o{ PRODUCT : "sells (seller)"
+  USER ||--o| CART : "owns (buyer)"
+  USER ||--o{ ORDER : "places (buyer)"
+  CART ||--o{ CART_ITEM : contains
+  PRODUCT ||--o{ CART_ITEM : "added to"
+  ORDER ||--o{ ORDER_ITEM : contains
+  PRODUCT ||--o{ ORDER_ITEM : "purchased as"
+  USER {
+    bigint id PK
+    varchar username UK
+    varchar email
+    varchar password "hashed"
+    varchar role "seller | buyer"
+  }
+  PRODUCT {
+    bigint id PK
+    bigint seller_id FK
+    varchar title
+    text description
+    varchar image "file path"
+    decimal unit_price
+    int quantity "available stock"
+    datetime created_at
+    datetime updated_at
+  }
+  CART {
+    bigint id PK
+    bigint buyer_id FK "unique"
+    datetime created_at
+  }
+  CART_ITEM {
+    bigint id PK
+    bigint cart_id FK
+    bigint product_id FK
+    int quantity
+  }
+  ORDER {
+    bigint id PK
+    bigint buyer_id FK
+    varchar status
+    datetime created_at
+  }
+  ORDER_ITEM {
+    bigint id PK
+    bigint order_id FK
+    bigint product_id FK
+    int quantity
+    decimal unit_price "snapshot"
+  }
